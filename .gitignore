@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Artefactos de compilación
+build/
+dist/
+*.o
+*.log
+.build/
+*.iconset/
+
+# Identidades y credenciales locales
+*.keychain-db
+*Signing*
+*.p12
+*.pem
+*.key
+*.cer
+*.mobileprovision
+password

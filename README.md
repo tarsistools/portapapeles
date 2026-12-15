@@ -17,6 +17,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/tarsistools/portapapeles/releases/latest"><b>⬇︎ Download for macOS · Descargar para macOS</b></a>
+</p>
+
+<p align="center">
   <img src="docs/panel.png" width="250" alt="History panel">
   <img src="docs/preferencias.png" width="330" alt="Preferences">
   <img src="docs/acerca.png" width="230" alt="About Portapapeles">
@@ -57,13 +61,22 @@ Grant it once in **System Settings → Privacy & Security → Accessibility → 
 
 The app is signed with a **stable local code-signing certificate**. Rebuilding with the same signing identity does not require granting Accessibility again. Keep the signing keychain and password (see [Build](#build)). If macOS keeps asking although the app appears enabled, open **Preferences → Permissions → Reset permission…**, then grant it again.
 
-### Install
+### Download and install (ready-to-use app)
 
-1. Build the app (see below) or open the provided `dist/Portapapeles.app`.
-2. Drag `Portapapeles.app` to `/Applications` and launch it.
-3. Press `⌘⇧V` or click the menu bar icon.
+**[⬇︎ Download the latest release](https://github.com/tarsistools/portapapeles/releases/latest)**
 
-If you use a menu bar manager that hides status items (Bartender, Hidden Bar, etc.), the icon may be hidden. The shortcut still works, or you can open the panel with:
+1. Download `Portapapeles-3.0.zip` from the latest release and unzip it.
+2. Drag `Portapapeles.app` to `/Applications`.
+3. **First launch (Gatekeeper warning).** The app is distributed without an Apple Developer account: it is signed with a local certificate, but it is **not notarized by Apple**, so macOS blocks it the first time:
+   - **macOS 14 or earlier:** right-click `Portapapeles.app` → **Open** → **Open**.
+   - **macOS 15 or later:** double-click it, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**, then confirm.
+   - Terminal alternative: `xattr -dr com.apple.quarantine /Applications/Portapapeles.app`.
+4. Open the app, press `⌘⇧V` (or click the menu bar icon) and grant **Accessibility** as described above.
+5. Optional checksum: download `Portapapeles-3.0.zip.sha256` too and run `shasum -a 256 -c Portapapeles-3.0.zip.sha256` in your Downloads folder.
+
+The release is a universal binary (Intel + Apple Silicon), requires macOS 13 or later and is about 3.5 MB. The Gatekeeper warning may appear again when you download a future release, but the Accessibility permission is preserved when releases are signed with the same local certificate.
+
+Developers can also build the app from source (see [Build](#build)). If you use a menu bar manager that hides status items (Bartender, Hidden Bar, etc.), the icon may be hidden. The shortcut still works, or you can open the panel with:
 
 ```bash
 open "/Applications/Portapapeles.app" --args --show-history
@@ -87,9 +100,21 @@ The first build creates a **local signing identity** and reuses it on every subs
 
 Keep both if you want macOS to preserve the Accessibility permission across rebuilds. They are not part of the repository.
 
-> The app is signed locally with a self-signed certificate and is **not notarized**. If you redistribute the `.app` over the internet, Gatekeeper may warn about an unidentified developer. Local builds run normally.
+> The app is signed locally with a self-signed certificate and is **not notarized**. Public releases use this local signing identity, so Gatekeeper shows the first-launch warning described in [Download and install](#download-and-install-ready-to-use-app). Local builds run normally.
 
 The app is written in Objective-C with AppKit and compiled with `clang`; Xcode and SwiftPM are not required.
+
+### Publishing a release
+
+Build the app locally with the stable signing identity, then package the universal bundle and its checksum:
+
+```bash
+./build.sh
+ditto -c -k --keepParent "dist/Portapapeles.app" "dist/Portapapeles-3.0.zip"
+(cd dist && shasum -a 256 Portapapeles-3.0.zip > Portapapeles-3.0.zip.sha256)
+```
+
+Create a GitHub Release (for example `v3.0`), attach `Portapapeles-3.0.zip` and `Portapapeles-3.0.zip.sha256`, and paste the same Gatekeeper and Accessibility notes in the release description. Replace `3.0` with the new version. `dist/` is excluded from Git. Keep the signing keychain and password safe: releases signed with the same identity preserve the Accessibility permission of users who already installed the app.
 
 ### Shortcuts
 
@@ -135,6 +160,7 @@ Then remove Portapapeles from **System Settings → Privacy & Security → Acces
 ### Links
 
 - Repository: <https://github.com/tarsistools/portapapeles>
+- Releases / downloads: <https://github.com/tarsistools/portapapeles/releases/latest>
 - Issues: <https://github.com/tarsistools/portapapeles/issues>
 
 ---
@@ -172,13 +198,22 @@ Concédelo una vez en **Ajustes del Sistema → Privacidad y seguridad → Acces
 
 La app se firma con un **certificado local estable**. Al recompilar con la misma identidad de firma no hay que volver a conceder Accesibilidad. Conserva el llavero y la contraseña de firma (ver [Compilación](#compilacion)). Si macOS sigue pidiendo el permiso aunque la app aparezca activada, abre **Preferencias → Permisos → Restablecer permiso…** y vuelve a concederlo.
 
-### Instalación
+### Descarga e instalación (app lista para usar)
 
-1. Compila la app (ver abajo) o abre `dist/Portapapeles.app`.
-2. Arrastra `Portapapeles.app` a `/Applications` y ábrela.
-3. Pulsa `⌘⇧V` o haz clic en el icono de la barra de menús.
+**[⬇︎ Descargar la última versión](https://github.com/tarsistools/portapapeles/releases/latest)**
 
-Si usas una utilidad que oculta los iconos de la barra de menús (Bartender, Hidden Bar, etc.), el icono puede no verse. El atajo sigue funcionando, y también puedes abrir el panel con:
+1. Descarga `Portapapeles-3.0.zip` de la última Release y descomprímelo.
+2. Arrastra `Portapapeles.app` a `/Applications`.
+3. **Primera apertura (aviso de Gatekeeper).** La app se distribuye sin cuenta de Apple Developer: está firmada con un certificado local, pero **no está notarizada por Apple**, así que macOS la bloquea la primera vez:
+   - **macOS 14 o anterior:** clic derecho sobre `Portapapeles.app` → **Abrir** → **Abrir**.
+   - **macOS 15 o posterior:** doble clic, abre **Ajustes del Sistema → Privacidad y seguridad**, baja hasta abajo y pulsa **Abrir de todos modos**, y confirma.
+   - Alternativa desde Terminal: `xattr -dr com.apple.quarantine /Applications/Portapapeles.app`.
+4. Abre la app, pulsa `⌘⇧V` (o haz clic en el icono de la barra de menús) y concede **Accesibilidad** como se explica arriba.
+5. Comprobación opcional: descarga también `Portapapeles-3.0.zip.sha256` y ejecuta `shasum -a 256 -c Portapapeles-3.0.zip.sha256` en la carpeta Descargas.
+
+La Release es un binario universal (Intel + Apple Silicon), requiere macOS 13 o superior y ocupa unos 3,5 MB. El aviso de Gatekeeper puede volver a aparecer al descargar una versión futura, pero el permiso de Accesibilidad se conserva si las versiones se firman con el mismo certificado local.
+
+Los desarrolladores también pueden compilar la app desde el código (ver [Compilación](#compilacion)). Si usas una utilidad que oculta los iconos de la barra de menús (Bartender, Hidden Bar, etc.), el icono puede no verse. El atajo sigue funcionando, y también puedes abrir el panel con:
 
 ```bash
 open "/Applications/Portapapeles.app" --args --show-history
@@ -204,9 +239,21 @@ La primera compilación crea una **identidad de firma local** y la reutiliza en 
 
 Conserva ambos si quieres que macOS mantenga el permiso de Accesibilidad al recompilar. No forman parte del repositorio.
 
-> La app se firma en local con un certificado autofirmado y **no está notarizada**. Si distribuyes el `.app` por internet, Gatekeeper puede mostrar un aviso de desarrollador no identificado. Las compilaciones locales se ejecutan sin problema.
+> La app se firma en local con un certificado autofirmado y **no está notarizada**. Las Releases públicas usan esta identidad de firma local, así que Gatekeeper muestra el aviso de primera apertura descrito en [Descarga e instalación](#descarga-e-instalación-app-lista-para-usar). Las compilaciones locales se ejecutan sin problema.
 
 El proyecto está escrito en Objective-C con AppKit y se compila con `clang`; no necesita Xcode ni SwiftPM.
+
+### Publicar una Release
+
+Compila la app en local con la identidad de firma estable, empaqueta el bundle universal y genera su suma de comprobación:
+
+```bash
+./build.sh
+ditto -c -k --keepParent "dist/Portapapeles.app" "dist/Portapapeles-3.0.zip"
+(cd dist && shasum -a 256 Portapapeles-3.0.zip > Portapapeles-3.0.zip.sha256)
+```
+
+Crea una Release de GitHub (por ejemplo `v3.0`), adjunta `Portapapeles-3.0.zip` y `Portapapeles-3.0.zip.sha256`, y copia en la descripción las mismas notas de Gatekeeper y Accesibilidad. Sustituye `3.0` por la nueva versión. `dist/` está excluido de Git. Conserva el llavero y la contraseña de firma: las Releases firmadas con la misma identidad mantienen el permiso de Accesibilidad de los usuarios que ya tengan la app instalada.
 
 ### Atajos
 
@@ -252,6 +299,7 @@ Después, elimina Portapapeles de **Ajustes del Sistema → Privacidad y segurid
 ### Enlaces
 
 - Repositorio: <https://github.com/tarsistools/portapapeles>
+- Releases / descargas: <https://github.com/tarsistools/portapapeles/releases/latest>
 - Problemas: <https://github.com/tarsistools/portapapeles/issues>
 
 ---

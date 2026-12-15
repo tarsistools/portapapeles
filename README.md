@@ -74,7 +74,7 @@ The app is signed with a **stable local code-signing certificate**. Rebuilding w
 4. Open the app, press `⌘⇧V` (or click the menu bar icon) and grant **Accessibility** as described above.
 5. Optional checksum: download `Portapapeles-3.0.zip.sha256` too and run `shasum -a 256 -c Portapapeles-3.0.zip.sha256` in your Downloads folder.
 
-The release is a universal binary (Intel + Apple Silicon), requires macOS 13 or later and is about 3.5 MB. The Gatekeeper warning may appear again when you download a future release, but the Accessibility permission is preserved when releases are signed with the same local certificate.
+The release is a universal binary (Intel + Apple Silicon), requires macOS 13 or later and is about 2.5 MB. The Gatekeeper warning may appear again when you download a future release, but the Accessibility permission is preserved when releases are signed with the same local certificate.
 
 Developers can also build the app from source (see [Build](#build)). If you use a menu bar manager that hides status items (Bartender, Hidden Bar, etc.), the icon may be hidden. The shortcut still works, or you can open the panel with:
 
@@ -211,7 +211,7 @@ La app se firma con un **certificado local estable**. Al recompilar con la misma
 4. Abre la app, pulsa `⌘⇧V` (o haz clic en el icono de la barra de menús) y concede **Accesibilidad** como se explica arriba.
 5. Comprobación opcional: descarga también `Portapapeles-3.0.zip.sha256` y ejecuta `shasum -a 256 -c Portapapeles-3.0.zip.sha256` en la carpeta Descargas.
 
-La Release es un binario universal (Intel + Apple Silicon), requiere macOS 13 o superior y ocupa unos 3,5 MB. El aviso de Gatekeeper puede volver a aparecer al descargar una versión futura, pero el permiso de Accesibilidad se conserva si las versiones se firman con el mismo certificado local.
+La Release es un binario universal (Intel + Apple Silicon), requiere macOS 13 o superior y ocupa unos 2,5 MB. El aviso de Gatekeeper puede volver a aparecer al descargar una versión futura, pero el permiso de Accesibilidad se conserva si las versiones se firman con el mismo certificado local.
 
 Los desarrolladores también pueden compilar la app desde el código (ver [Compilación](#compilacion)). Si usas una utilidad que oculta los iconos de la barra de menús (Bartender, Hidden Bar, etc.), el icono puede no verse. El atajo sigue funcionando, y también puedes abrir el panel con:
 

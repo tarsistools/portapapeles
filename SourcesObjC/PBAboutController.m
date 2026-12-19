@@ -15,7 +15,7 @@
         return;
     }
 
-    NSPanel *panel = [[NSPanel alloc] initWithContentRect:NSMakeRect(0, 0, 330, 290)
+    NSPanel *panel = [[NSPanel alloc] initWithContentRect:NSMakeRect(0, 0, 330, 310)
                                                styleMask:(NSWindowStyleMaskTitled |
                                                           NSWindowStyleMaskClosable)
                                                  backing:NSBackingStoreBuffered
@@ -113,6 +113,11 @@
     [stack addArrangedSubview:privacy];
     [privacy.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
 
+    NSButton *website = [self linkButtonWithTitle:@"Web de Tarsis Tools"
+                                           action:@selector(openWebsite:)];
+    [stack addArrangedSubview:website];
+    [website.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
+
     NSButton *repository = [self linkButtonWithTitle:@"Repositorio en GitHub"
                                               action:@selector(openRepository:)];
     [stack addArrangedSubview:repository];
@@ -144,6 +149,7 @@
     [stack setCustomSpacing:6 afterView:description];
     [stack setCustomSpacing:4 afterView:author];
     [stack setCustomSpacing:7 afterView:privacy];
+    [stack setCustomSpacing:1 afterView:website];
     [stack setCustomSpacing:1 afterView:repository];
     [stack setCustomSpacing:7 afterView:issues];
     [stack setCustomSpacing:7 afterView:diagnostics];
@@ -167,6 +173,10 @@
 }
 
 #pragma mark - Acciones
+
+- (void)openWebsite:(id)sender {
+    [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"https://tarsis-tools-web.tarsistools.workers.dev/"]];
+}
 
 - (void)openRepository:(id)sender {
     [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"https://github.com/tarsistools/portapapeles"]];

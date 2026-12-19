@@ -2,7 +2,7 @@
   <img src="Resources/AppIcon.png" width="160" alt="Portapapeles icon">
 </p>
 
-<h1 align="center">Portapapeles 3.0</h1>
+<h1 align="center">Portapapeles 3.1</h1>
 
 <p align="center">
   A fast, 100% local clipboard history and direct-paste manager for macOS.<br>
@@ -36,7 +36,7 @@
 
 Portapapeles is a native macOS menu bar app inspired by the Windows `Win+V` clipboard history. It stores text, images and files locally, opens next to the text caret (or the mouse pointer when no caret is available), and pastes the selected item directly into the app you were using.
 
-Built by [Tarsis Tools](https://github.com/tarsistools). Version 3.0 (Build 3).
+Built by [Tarsis Tools](https://github.com/tarsistools). Version 3.1 (Build 4).
 
 ### Features
 
@@ -65,14 +65,14 @@ The app is signed with a **stable local code-signing certificate**. Rebuilding w
 
 **[⬇︎ Download the latest release](https://github.com/tarsistools/portapapeles/releases/latest)**
 
-1. Download `Portapapeles-3.0.zip` from the latest release and unzip it.
+1. Download `Portapapeles-3.1.zip` from the latest release and unzip it.
 2. Drag `Portapapeles.app` to `/Applications`.
 3. **First launch (Gatekeeper warning).** The app is distributed without an Apple Developer account: it is signed with a local certificate, but it is **not notarized by Apple**, so macOS blocks it the first time:
    - **macOS 14 or earlier:** right-click `Portapapeles.app` → **Open** → **Open**.
    - **macOS 15 or later:** double-click it, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**, then confirm.
    - Terminal alternative: `xattr -dr com.apple.quarantine /Applications/Portapapeles.app`.
 4. Open the app, press `⌘⇧V` (or click the menu bar icon) and grant **Accessibility** as described above.
-5. Optional checksum: download `Portapapeles-3.0.zip.sha256` too and run `shasum -a 256 -c Portapapeles-3.0.zip.sha256` in your Downloads folder.
+5. Optional checksum: download `Portapapeles-3.1.zip.sha256` too and run `shasum -a 256 -c Portapapeles-3.1.zip.sha256` in your Downloads folder.
 
 The release is a universal binary (Intel + Apple Silicon), requires macOS 13 or later and is about 2.5 MB. The Gatekeeper warning may appear again when you download a future release, but the Accessibility permission is preserved when releases are signed with the same local certificate.
 
@@ -110,11 +110,11 @@ Build the app locally with the stable signing identity, then package the univers
 
 ```bash
 ./build.sh
-ditto -c -k --keepParent "dist/Portapapeles.app" "dist/Portapapeles-3.0.zip"
-(cd dist && shasum -a 256 Portapapeles-3.0.zip > Portapapeles-3.0.zip.sha256)
+ditto -c -k --keepParent "dist/Portapapeles.app" "dist/Portapapeles-3.1.zip"
+(cd dist && shasum -a 256 Portapapeles-3.1.zip > Portapapeles-3.1.zip.sha256)
 ```
 
-Create a GitHub Release (for example `v3.0`), attach `Portapapeles-3.0.zip` and `Portapapeles-3.0.zip.sha256`, and paste the same Gatekeeper and Accessibility notes in the release description. Replace `3.0` with the new version. `dist/` is excluded from Git. Keep the signing keychain and password safe: releases signed with the same identity preserve the Accessibility permission of users who already installed the app.
+Create a GitHub Release (for example `v3.1`), attach `Portapapeles-3.1.zip` and `Portapapeles-3.1.zip.sha256`, and paste the same Gatekeeper and Accessibility notes in the release description. Replace `3.1` with the new version. `dist/` is excluded from Git. Keep the signing keychain and password safe: releases signed with the same identity preserve the Accessibility permission of users who already installed the app.
 
 ### Shortcuts
 
@@ -159,6 +159,7 @@ Then remove Portapapeles from **System Settings → Privacy & Security → Acces
 
 ### Links
 
+- Website: <https://tarsis-tools-web.tarsistools.workers.dev/>
 - Repository: <https://github.com/tarsistools/portapapeles>
 - Releases / downloads: <https://github.com/tarsistools/portapapeles/releases/latest>
 - Issues: <https://github.com/tarsistools/portapapeles/issues>
@@ -173,7 +174,7 @@ Then remove Portapapeles from **System Settings → Privacy & Security → Acces
 
 Portapapeles es una app nativa de macOS para la barra de menús, inspirada en el historial del portapapeles de Windows (`Win+V`). Guarda texto, imágenes y archivos en local, abre junto al punto de inserción de texto (o junto al puntero si no hay caret) y pega directamente en la app que estabas usando el elemento elegido.
 
-Desarrollada por [Tarsis Tools](https://github.com/tarsistools). Versión 3.0 (Build 3).
+Desarrollada por [Tarsis Tools](https://github.com/tarsistools). Versión 3.1 (Build 4).
 
 ### Funciones
 
@@ -202,14 +203,14 @@ La app se firma con un **certificado local estable**. Al recompilar con la misma
 
 **[⬇︎ Descargar la última versión](https://github.com/tarsistools/portapapeles/releases/latest)**
 
-1. Descarga `Portapapeles-3.0.zip` de la última Release y descomprímelo.
+1. Descarga `Portapapeles-3.1.zip` de la última Release y descomprímelo.
 2. Arrastra `Portapapeles.app` a `/Applications`.
 3. **Primera apertura (aviso de Gatekeeper).** La app se distribuye sin cuenta de Apple Developer: está firmada con un certificado local, pero **no está notarizada por Apple**, así que macOS la bloquea la primera vez:
    - **macOS 14 o anterior:** clic derecho sobre `Portapapeles.app` → **Abrir** → **Abrir**.
    - **macOS 15 o posterior:** doble clic, abre **Ajustes del Sistema → Privacidad y seguridad**, baja hasta abajo y pulsa **Abrir de todos modos**, y confirma.
    - Alternativa desde Terminal: `xattr -dr com.apple.quarantine /Applications/Portapapeles.app`.
 4. Abre la app, pulsa `⌘⇧V` (o haz clic en el icono de la barra de menús) y concede **Accesibilidad** como se explica arriba.
-5. Comprobación opcional: descarga también `Portapapeles-3.0.zip.sha256` y ejecuta `shasum -a 256 -c Portapapeles-3.0.zip.sha256` en la carpeta Descargas.
+5. Comprobación opcional: descarga también `Portapapeles-3.1.zip.sha256` y ejecuta `shasum -a 256 -c Portapapeles-3.1.zip.sha256` en la carpeta Descargas.
 
 La Release es un binario universal (Intel + Apple Silicon), requiere macOS 13 o superior y ocupa unos 2,5 MB. El aviso de Gatekeeper puede volver a aparecer al descargar una versión futura, pero el permiso de Accesibilidad se conserva si las versiones se firman con el mismo certificado local.
 
@@ -249,11 +250,11 @@ Compila la app en local con la identidad de firma estable, empaqueta el bundle u
 
 ```bash
 ./build.sh
-ditto -c -k --keepParent "dist/Portapapeles.app" "dist/Portapapeles-3.0.zip"
-(cd dist && shasum -a 256 Portapapeles-3.0.zip > Portapapeles-3.0.zip.sha256)
+ditto -c -k --keepParent "dist/Portapapeles.app" "dist/Portapapeles-3.1.zip"
+(cd dist && shasum -a 256 Portapapeles-3.1.zip > Portapapeles-3.1.zip.sha256)
 ```
 
-Crea una Release de GitHub (por ejemplo `v3.0`), adjunta `Portapapeles-3.0.zip` y `Portapapeles-3.0.zip.sha256`, y copia en la descripción las mismas notas de Gatekeeper y Accesibilidad. Sustituye `3.0` por la nueva versión. `dist/` está excluido de Git. Conserva el llavero y la contraseña de firma: las Releases firmadas con la misma identidad mantienen el permiso de Accesibilidad de los usuarios que ya tengan la app instalada.
+Crea una Release de GitHub (por ejemplo `v3.1`), adjunta `Portapapeles-3.1.zip` y `Portapapeles-3.1.zip.sha256`, y copia en la descripción las mismas notas de Gatekeeper y Accesibilidad. Sustituye `3.1` por la nueva versión. `dist/` está excluido de Git. Conserva el llavero y la contraseña de firma: las Releases firmadas con la misma identidad mantienen el permiso de Accesibilidad de los usuarios que ya tengan la app instalada.
 
 ### Atajos
 
@@ -298,6 +299,7 @@ Después, elimina Portapapeles de **Ajustes del Sistema → Privacidad y segurid
 
 ### Enlaces
 
+- Web: <https://tarsis-tools-web.tarsistools.workers.dev/>
 - Repositorio: <https://github.com/tarsistools/portapapeles>
 - Releases / descargas: <https://github.com/tarsistools/portapapeles/releases/latest>
 - Problemas: <https://github.com/tarsistools/portapapeles/issues>

@@ -15,7 +15,7 @@
         return;
     }
 
-    NSPanel *panel = [[NSPanel alloc] initWithContentRect:NSMakeRect(0, 0, 330, 310)
+    NSPanel *panel = [[NSPanel alloc] initWithContentRect:NSMakeRect(0, 0, 330, 338)
                                                styleMask:(NSWindowStyleMaskTitled |
                                                           NSWindowStyleMaskClosable)
                                                  backing:NSBackingStoreBuffered
@@ -128,6 +128,14 @@
     [stack addArrangedSubview:issues];
     [issues.widthAnchor constraintEqualToAnchor:stack.widthAnchor].active = YES;
 
+    NSButton *updates = [NSButton buttonWithTitle:@"Buscar actualizaciones…"
+                                           target:self
+                                           action:@selector(checkForUpdates:)];
+    updates.bezelStyle = NSBezelStyleRounded;
+    updates.controlSize = NSControlSizeSmall;
+    updates.font = [NSFont systemFontOfSize:11];
+    [stack addArrangedSubview:updates];
+
     NSButton *diagnostics = [NSButton buttonWithTitle:@"Copiar info de diagnóstico"
                                                target:self
                                                action:@selector(copyDiagnostics:)];
@@ -152,7 +160,8 @@
     [stack setCustomSpacing:1 afterView:website];
     [stack setCustomSpacing:1 afterView:repository];
     [stack setCustomSpacing:7 afterView:issues];
-    [stack setCustomSpacing:7 afterView:diagnostics];
+    [stack setCustomSpacing:5 afterView:updates];
+    [stack setCustomSpacing:5 afterView:diagnostics];
 
     return content;
 }
@@ -175,7 +184,13 @@
 #pragma mark - Acciones
 
 - (void)openWebsite:(id)sender {
-    [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"https://tarsis-tools-web.tarsistools.workers.dev/"]];
+    [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"https://tarsis-tools-web.tarsistools.workers.dev/es"]];
+}
+
+- (void)checkForUpdates:(id)sender {
+    if (self.onCheckForUpdates) {
+        self.onCheckForUpdates();
+    }
 }
 
 - (void)openRepository:(id)sender {

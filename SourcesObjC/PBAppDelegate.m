@@ -7,6 +7,7 @@
 #import "PBPreferencesController.h"
 #import "PBAboutController.h"
 #import "PBSystem.h"
+#import <Sparkle/Sparkle.h>
 
 @interface PBAppDelegate ()
 
@@ -15,6 +16,7 @@
 @property (nonatomic, strong) PBPanelController *panelController;
 @property (nonatomic, strong) PBPreferencesController *preferences;
 @property (nonatomic, strong) PBAboutController *aboutController;
+@property (nonatomic, strong) SPUStandardUpdaterController *updaterController;
 @property (nonatomic, strong) PBHotKeyManager *hotKeyManager;
 @property (nonatomic, strong) NSStatusItem *statusItem;
 @property (nonatomic, strong, nullable) id<NSObject> activityToken;
@@ -60,9 +62,16 @@
     self.monitor = [[PBMonitor alloc] initWithStore:self.store];
     [self.monitor start];
 
+    self.updaterController = [[SPUStandardUpdaterController alloc] initWithStartingUpdater:YES
+                                                                         updaterDelegate:nil
+                                                                      userDriverDelegate:nil];
+
     self.aboutController = [PBAboutController new];
     self.aboutController.onCopyDiagnostics = ^{
         [weakSelf.monitor noteExternalWrite];
+    };
+    self.aboutController.onCheckForUpdates = ^{
+        [weakSelf checkForUpdates:nil];
     };
 
     self.store.onChange = ^{
@@ -185,6 +194,12 @@
 
     [menu addItem:NSMenuItem.separatorItem];
 
+    NSMenuItem *updates = [[NSMenuItem alloc] initWithTitle:@"Buscar actualizaciones…"
+                                                     action:@selector(checkForUpdates:)
+                                              keyEquivalent:@""];
+    updates.target = self;
+    [menu addItem:updates];
+
     NSMenuItem *about = [[NSMenuItem alloc] initWithTitle:@"Acerca de Portapapeles…"
                                                    action:@selector(menuAbout:)
                                             keyEquivalent:@""];
@@ -211,6 +226,12 @@
                                             keyEquivalent:@""];
     about.target = self;
     [appMenu addItem:about];
+
+    NSMenuItem *updates = [[NSMenuItem alloc] initWithTitle:@"Buscar actualizaciones…"
+                                                     action:@selector(checkForUpdates:)
+                                              keyEquivalent:@""];
+    updates.target = self;
+    [appMenu addItem:updates];
     [appMenu addItem:NSMenuItem.separatorItem];
 
     NSMenuItem *prefs = [[NSMenuItem alloc] initWithTitle:@"Preferencias…"
@@ -279,6 +300,10 @@
 
 - (void)menuAbout:(id)sender {
     [self.aboutController show];
+}
+
+- (void)checkForUpdates:(id)sender {
+    [self.updaterController checkForUpdates:sender];
 }
 
 #pragma mark - Flujo de pegado

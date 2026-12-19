@@ -114,12 +114,15 @@ clang \
   -mmacosx-version-min=13.0 \
   -arch x86_64 \
   -arch arm64 \
+  -F "$PWD/Vendor" \
   -o "$BUILD_DIR/$APP_NAME" \
   SourcesObjC/*.m \
   -framework Cocoa \
   -framework Carbon \
   -framework ServiceManagement \
-  -framework ApplicationServices
+  -framework ApplicationServices \
+  -framework Sparkle \
+  -Wl,-rpath,@executable_path/../Frameworks
 
 echo "==> Empaquetando…"
 if [ -x Tools/makeicon.sh ] && [ -f Resources/AppIcon.png ]; then
@@ -127,7 +130,7 @@ if [ -x Tools/makeicon.sh ] && [ -f Resources/AppIcon.png ]; then
 fi
 
 rm -rf "$APP_DIR"
-mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
+mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources" "$APP_DIR/Contents/Frameworks"
 cp "$BUILD_DIR/$APP_NAME" "$APP_DIR/Contents/MacOS/$APP_NAME"
 cp Resources/Info.plist "$APP_DIR/Contents/Info.plist"
 
@@ -135,9 +138,13 @@ if [ -f Resources/AppIcon.icns ]; then
   cp Resources/AppIcon.icns "$APP_DIR/Contents/Resources/AppIcon.icns"
 fi
 
+if [ -d Vendor/Sparkle.framework ]; then
+  ditto Vendor/Sparkle.framework "$APP_DIR/Contents/Frameworks/Sparkle.framework"
+fi
+
 echo "==> Firmando…"
 if prepare_signing_identity \
-   && codesign --force --sign "$SIGN_IDENTITY" --identifier com.local.portapapeles "$APP_DIR" >/dev/null 2>&1; then
+   && codesign --force --deep --sign "$SIGN_IDENTITY" --identifier com.local.portapapeles "$APP_DIR" >/dev/null 2>&1; then
   echo "    Firma local estable: $SIGN_IDENTITY"
 else
   echo "    ⚠️  No se pudo usar la firma local; se firma en modo ad-hoc."
